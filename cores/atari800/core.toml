@@ -1,20 +1,82 @@
-# The Atari 800 XL core (T279.1 P-6, D10): a test picture on HDMI and the A/V port, its own app, network and USB/SD through the base, no drive.
+# The Atari 800 XL core: Mark Watson's Atari800 machine (gen/, patched, with a clock enable), our glue (trx/), and the 6502 replacement cpu.vhd on
+# proc_core_a8 (a copy of Gideon's proc_core with a direct NMI, whose other sub-units are rtl/6502n/).
 # One flat table, read by tools/trx64cfg.py core(): the build (tools/build_core.sh), the key (ci/keys.py), the pack (tools/pack_core.sh).
 id           = "atari800"
 name         = "Atari 800 XL"                 # the .cor manifest's name; app/desc.toml [core] name is the same text
 short        = "A8XL"
-version      = "0.1.0"
-# the hash of this folder as tools/new_core.py made it from the example: while it holds, lint warns and the releases say
-# "unchanged example" (T321 S8). Delete the line, or change the core, and the mark is gone.
-template     = "8fb60c5243ff12ce846afe6205f1e5e4dc7d2be46379aaf4236eb2cccc3e4a16"
-experimental = true                      # until the board test of T279.1 S6
+version      = "0.2.0"
+experimental = true                      # until the board test of the large core (T329 S7)
 # the blocks the gateware reads (each blocks/<name>/, staged by tools/build_core.sh): a change in another block does not move this core's key.
-# Only host and shared files are blocks; the example's own RTL is the core's (rtl below, cores/atari800/rtl/).
 blocks       = ["host", "common", "gideon", "icepi", "tools"]
 # the host's build switches (MultiCore's mono_env): TRX_FEATURES = the host blocks besides the core (uci, jtag, streams), TRX_DEFS = Verilog
 # defines for the whole design. The network stays in (no NO_NET).
 features     = "jtag"
 defs         = ""
-# the core's own RTL besides layer2_atari800.v (a copy of it is yours: tools/new_core.py), read in this order by build.tcl
-rtl          = ["rtl/atari800_regs.v", "rtl/atari800_pixw.v", "rtl/atari800_dots.v", "rtl/atari800_clk_load.v", "rtl/atari800_video.v", "rtl/atari800_jrd.v"]
+# all of the core's VHDL is read as VHDL-2008 (MultiCore read it with read_vhdl -vhdl2008)
+vhdl2008     = true
+# the core's files besides layer2_atari800.v, read in this order by build.tcl: the packages of 6502n first, the rest is resolved by name at elaboration
+rtl          = [
+  "rtl/6502n/pkg_6502_defs.vhd",
+  "rtl/6502n/pkg_6502_opcodes.vhd",
+  "rtl/6502n/pkg_6502_decode.vhd",
+  "rtl/6502n/alu.vhd",
+  "rtl/6502n/bit_cpx_cpy.vhd",
+  "rtl/6502n/shifter.vhd",
+  "rtl/6502n/implied.vhd",
+  "rtl/6502n/data_oper.vhd",
+  "rtl/6502n/proc_control.vhd",
+  "rtl/6502n/proc_registers.vhd",
+  "proc_interrupt_a8.vhd",
+  "proc_core_a8.vhd",
+  "cpu.vhd",
+  "gen/a8core/address_decoder.vhdl",
+  "gen/a8core/antic.vhdl",
+  "gen/a8core/antic_counter.vhdl",
+  "gen/a8core/antic_dma_clock.vhdl",
+  "gen/a8core/atari800core.vhd",
+  "gen/a8core/cart_logic.vhd",
+  "gen/a8core/covox.vhd",
+  "gen/a8core/enable_divider.vhdl",
+  "gen/a8core/freezer_logic.vhd",
+  "gen/a8core/gtia.vhdl",
+  "gen/a8core/gtia_palette.vhdl",
+  "gen/a8core/gtia_player.vhdl",
+  "gen/a8core/gtia_priority.vhdl",
+  "gen/a8core/irq_glue.vhdl",
+  "gen/a8core/pbi_rom.vhdl",
+  "gen/a8core/pia.vhdl",
+  "gen/a8core/pokey.vhdl",
+  "gen/a8core/pokey_countdown_timer.vhdl",
+  "gen/a8core/pokey_keyboard_scanner.vhdl",
+  "gen/a8core/pokey_mixer_simple.vhdl",
+  "gen/a8core/pokey_noise_filter.vhdl",
+  "gen/a8core/pokey_poly_17_9.vhdl",
+  "gen/a8core/pokey_poly_4.vhdl",
+  "gen/a8core/pokey_poly_5.vhdl",
+  "gen/a8core/pot_from_signed.vhdl",
+  "gen/a8core/reg_file.vhdl",
+  "gen/a8core/shared_enable.vhdl",
+  "gen/a8core/simple_counter.vhdl",
+  "gen/a8core/wide_delay_line.vhdl",
+  "gen/components/complete_address_decoder.vhdl",
+  "gen/components/delay_line.vhdl",
+  "gen/components/generic_ram_infer.vhdl",
+  "gen/components/latch_delay_line.vhdl",
+  "gen/components/mult_infer.vhdl",
+  "gen/components/simple_low_pass_filter.vhdl",
+  "gen/components/synchronizer.vhdl",
+  "gen/components/syncreset_enable_divider.vhd",
+  "gen/sioemu/sio_handler.vhdl",
+  "trx/a8_audio.vhd",
+  "trx/a8_core.vhd",
+  "trx/a8_fifos.vhd",
+  "trx/a8_keys.vhd",
+  "trx/a8_machine.vhd",
+  "trx/a8_mem.vhd",
+  "trx/a8_nco.vhd",
+  "trx/a8_pixw.vhd",
+  "trx/a8_regs.vhd",
+  "trx/a8_stubs.vhd",
+  "trx/a8_win.vhd",
+  "trx/pokeymax.vhd"]
 icon         = "logo/icon.rgb565"
