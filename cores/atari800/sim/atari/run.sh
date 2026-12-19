@@ -27,9 +27,9 @@ fi
 F="--std=08 -frelaxed -fsynopsys -fexplicit"
 A=$ATARI_SRC/rtl/common/a8core
 C=$ATARI_SRC/rtl/common/components
-W="$A/antic.vhdl $A/antic_counter.vhdl $A/antic_dma_clock.vhdl $A/simple_counter.vhdl $A/wide_delay_line.vhdl \
-   $C/latch_delay_line.vhdl $C/generic_ram_infer.vhdl $C/complete_address_decoder.vhdl $A/enable_divider.vhdl \
-   $C/delay_line.vhdl $A/shared_enable.vhdl"
+W="$A/antic.vhd $A/antic_counter.vhd $A/antic_dma_clock.vhd $A/simple_counter.vhd $A/wide_delay_line.vhd \
+   $C/latch_delay_line.vhd $C/generic_ram_infer.vhd $C/complete_address_decoder.vhd $A/enable_divider.vhd \
+   $C/delay_line.vhd $A/shared_enable.vhd"
 run() { # name, hold1, cpu files
   name=$1; hold1=$2; shift; shift
   mkdir -p $here/build/$name

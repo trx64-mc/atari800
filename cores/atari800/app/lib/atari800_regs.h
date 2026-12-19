@@ -43,7 +43,7 @@
 #define A8_OS_BYTES     16384u
 #define A8_BASIC_BYTES  8192u
 
-// the SIO handler's registers (sio_handler.vhdl)
+// the SIO handler's registers (sio_handler.vhd)
 #define SIO_TX          0
 #define SIO_TX_STATUS   1              // {full, empty, count[7:0]}: bit 9 full, bit 8 empty
 #define SIO_RX          2              // pops a word {command count[6:0], data[7:0]}: only when RX_STATUS says not empty

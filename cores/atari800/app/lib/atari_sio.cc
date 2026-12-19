@@ -301,7 +301,7 @@ bool SioEngine::pop_word(uint16_t *w, bool *empty)
 
 // The receive FIFO's word is {7 bits: how many bytes of the current command frame came so far, 8 bits: the byte}. Bytes 1..5 of
 // a command frame carry counts 1..5; when the command line rises one more word is written with the final count and a stale byte
-// (sio_handler.vhdl). So a frame is complete when a word that is not "byte n+1" follows five bytes with count 5; data the
+// (sio_handler.vhd). So a frame is complete when a word that is not "byte n+1" follows five bytes with count 5; data the
 // Atari sends after our ACK arrives with count 0.
 bool SioEngine::poll()
 {

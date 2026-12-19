@@ -3,12 +3,12 @@
 -- atari800core.vhd instantiates `pokeymax` (the PokeyMAX emulation: up to four POKEYs, two SIDs, two PSGs, a
 -- sample engine, configuration registers) unconditionally; that is out by Q8, so this entity of the same name and
 -- the same ports takes its place and atari800core.vhd stays untouched. What is left of it:
---   * pokey.vhdl (Watson, unchanged) at every address $D200-$D2FF (its 16 registers repeat, as on the machine),
+--   * pokey.vhd (Watson, unchanged) at every address $D200-$D2FF (its 16 registers repeat, as on the machine),
 --   * the covox mirror ($D600-$D603, the four 8-bit latches of covox.vhd, mixed in at about a quarter of the POKEY),
---   * the mixer of pokey_mixer_simple.vhdl (Watson: the PokeyMAX volume table and the output low-pass filter),
+--   * the mixer of pokey_mixer_simple.vhd (Watson: the PokeyMAX volume table and the output low-pass filter),
 --   * the console speaker (GTIA_SOUND) as a small square wave on top.
 -- No second POKEY, SID, PSG or sample RAM: SAMPLE_RAM_*/SID_ROM_* requests stay low, SIO_SOUND (tape audio) is not
--- mixed. DRIVE_DATA_OUT is always '1': POKEY drives the bus on every read of $D2xx (address_decoder.vhdl).
+-- mixed. DRIVE_DATA_OUT is always '1': POKEY drives the bus on every read of $D2xx (address_decoder.vhd).
 -- AUDIO_L/R are signed 16 bit, the same sample on both (mono).
 library ieee;
 use ieee.std_logic_1164.all;

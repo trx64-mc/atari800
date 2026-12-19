@@ -7,7 +7,7 @@
 -- (vendor/icepi/6502n, Gideon Zweijtzer, GPL-3) with the Atari's direct NMI, kept here so the
 -- C64's own files stay untouched.
 --
--- What the Atari core asks of its CPU (read from atari800core.vhd / shared_enable.vhdl):
+-- What the Atari core asks of its CPU (read from atari800core.vhd / shared_enable.vhd):
 --   * ENABLE and THROTTLE gate a cycle, MEMORY_READY_CPU lets it end: the CPU advances one
 --     bus cycle on the clock edge where ENABLE and THROTTLE and MEMORY_READY are all high;
 --     DI is sampled on that edge for the address (A, R_W_n) presented before it, and A, R_W_n,
@@ -18,7 +18,7 @@
 --     proc_core's `ready` is that rule (stall when ready = 0 and the cycle is a read), so RDY
 --     goes straight in.
 --   * IRQ_n is a level, NMI_n an edge (a falling edge, as the 6502 takes it). ANTIC holds NMI_n low during reset
---     and releases it a few cycles after (antic.vhdl: nmi_reg is '0' in reset), which Watson's cpu_65xx never saw as an
+--     and releases it a few cycles after (antic.vhd: nmi_reg is '0' in reset), which Watson's cpu_65xx never saw as an
 --     edge; proc_core would, so NMI_n is masked until it has been seen high once since reset (`armed`).
 library ieee;
 use ieee.std_logic_1164.all;

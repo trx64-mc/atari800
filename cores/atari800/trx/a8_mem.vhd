@@ -4,7 +4,7 @@
 --
 --   RAM_*   the 64 KB base RAM: block RAM, one port for the machine, one for the application's window and the reset sweep
 --           (a cold reset clears it: the OS tells a cold from a warm start by what it finds in RAM).
---   SDRAM_* everything else, by address (address_decoder.vhdl with ROM_IN_RAM = 1, sdram_start_bank = 4):
+--   SDRAM_* everything else, by address (address_decoder.vhd with ROM_IN_RAM = 1, sdram_start_bank = 4):
 --           0x700000-0x707FFF  the local ROM, block RAM: BASIC (8 KB, +0), the PBI/XEX loader ROM (8 KB, +0x2000) and the XL
 --                              OS (16 KB, +0x4000); the application writes them through the window
 --           0x010000-...       the extra RAM banks of the 128 KB .. 1,088 KB configurations: DDR2 window offset address-0x10000

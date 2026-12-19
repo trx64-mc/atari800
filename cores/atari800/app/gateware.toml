@@ -232,7 +232,7 @@ size = 0x0C
     name = "reset"
     value = 0x00100000
 
-# 0D0-0D5: the port of the SIO handler (sio_handler.vhdl): addr b4:0 selects its register (0 transmit, 1 tx status, 2 receive, 3 rx status, 4 divisor, 5 errors), go b0 reads it, b1 writes wdata into it;
+# 0D0-0D5: the port of the SIO handler (sio_handler.vhd): addr b4:0 selects its register (0 transmit, 1 tx status, 2 receive, 3 rx status, 4 divisor, 5 errors), go b0 reads it, b1 writes wdata into it;
 # the result is in rdata when status b0 is 0 (the operation needs machine ticks: it does not finish while the machine is held)
 [[block]]
 name = "sio"
