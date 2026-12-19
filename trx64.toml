@@ -22,7 +22,7 @@ host = "builder"
 runner_label = "trx64-vivado"
 image = "vivado-env:2024.1"
 # GitHub numeric user ids whose own pushes start Vivado without the approval of the environment `vivado`
-approvers = []
+approvers = [682272]
 
 [sdk]
 # empty = the release sdk.pin names
