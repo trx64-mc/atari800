@@ -27,3 +27,14 @@ The pipeline runs on GitHub only ([docs/upstream/fork.md](docs/upstream/fork.md)
 
 `tools/pack_core.sh atari800 --app-only` links the app. `ci/lint.sh core:atari800` checks the ports, the stage and the app against
 the pinned SDK.
+
+## Gateware notes
+
+The core's VHDL is read as VHDL-2008 (`vhdl2008 = true` in `cores/atari800/core.toml`; the build must know this key). Its 63 files are listed in `core.toml`
+`rtl` in the order MultiCore read them: the packages of `rtl/6502n/` first.
+
+## Benches
+
+`cores/atari800/sim/` holds the GHDL benches of MultiCore (`machine`, `atari`, `cpu`, `gate`, `led`, `synth`, `disk`). They run in the container `vc20-ghdl`
+and are not part of this repository's pipeline. `sim/disk/` and `sim/cpu/synth_lut.sh` read files of MultiCore's tree that are not copied here. The
+machine bench boots with `cores/atari800/roms/atarixl.rom` and `ataribas.rom` when you put them there; the other cases use the test OS.

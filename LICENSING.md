@@ -12,6 +12,11 @@ Files copied from elsewhere keep their own notices:
 | the other files of `blocks/`, `ci/`, `tools/`, `tests/` | TRX64U MultiCore and [trx64-mc/core-example](https://github.com/trx64-mc/core-example): GPL-3.0 |
 | `cores/atari800/` | GPL-3.0 unless a file says otherwise |
 
-<!-- Add a row for every file of cores/atari800/ under another licence. -->
+Rows for `cores/atari800/` under other licences (details: [PROVENANCE.md](PROVENANCE.md), `cores/atari800/rtl/NOTICE`):
+
+| Files | Licence |
+|---|---|
+| `cores/atari800/gen/` | Mark Watson's Atari800 core: for non-commercial use, other use only with his permission (the file headers); `cart_logic.vhd`, `pbi_rom.vhdl`, `freezer_logic.vhd` are LGPL |
+| `cores/atari800/rtl/6502n/` | Gideon Zweijtzer's 6502n: GPL-3 upstream, no header in the files |
 
 A `.cor` holds a bitstream made with AMD Vivado from these sources and an app linked from the SDK of TRX64U MultiCore.
