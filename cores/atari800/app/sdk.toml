@@ -1,32 +1,38 @@
-# Made from the example core's file (cores/example/app/sdk.toml). Owned by this core, yours to change; it is not part of the host contract.
-#
-# TOML B of the Atari 800 XL core's app (MultiCore T239.3 D31, D58): what the app is linked from. tools/pack_core.sh links it from the pinned SDK alone
-# (the SDK's tools/app_build.py): the base's archives, the sources the base compiles for the core with the [sizes] below, the blocks the TOML A names,
-# and the core's own library `atari800` (lib/). The core is described by its record (desc.toml, record 6 of the .cor): no descriptor symbol is
-# named here, and the core's code is the library that desc.toml's [core] hooks names (the SDK's example/ is the pattern).
+# TOML B of the Atari 800 XL core's app: what the app is linked from (the pinned SDK's tools/app_build.py): the base's archives, the sources the base compiles
+# for the core, the libraries below and the blocks the TOML A names. The same file gives the sizes to tools/descrec.py and tools/cor_pack.py.
 [app]
 name = "atari800"
-# TOML A: the core's own (gateware.toml) and the blocks of the SDK's gateware/host.toml that the base's drivers name on a large core of the host
-# top: the host's mode register (cart_regs), the ICAP loader (the way back to the host menu, MultiCore's hand-over contract section 7), the
-# partition block (the loader's decouple; MultiCore's large cores name it too) and the host's master volume and tone (audio_master). No drive,
-# cartridge or IEC block: the base runs no drive, cartridge, REU or command interface probe in this app.
+# the packers put desc.toml into the .cor as record 6 and the app takes the core's data from it
+desc_record = true
+# the symbol of the core's descriptor (the library atari800 below defines it); the core table of this app holds this core only
+desc = "atari800_desc"
+# TOML A: the core's own (gateware.toml) and the blocks of the SDK's gateware/host.toml that the base's drivers name: the host's mode register (cart_regs),
+# the five ICAP blocks of the loader (the way back to the host menu), the partition block and audio_master (the host's master volume and tone). The core has
+# no 1541 and no IEC bus (its drives are SIO drives of the library), so no drive, cartridge, ring, DMA or command interface block is named.
 toml_a = "gateware.toml"
 base_toml_a = "host.toml"
 base_blocks = ["cart_regs", "icap_id", "icap_data", "icap_enable", "icap_count", "partition", "audio_master"]
 
-# A small core is sized small (python3 tools/app_build.py table in the SDK lists every key and its default)
-[sizes]
-ops = 200
-states = 160
-report_bytes = 16384
-
-# The core's own code: the core hooks (export corehooks), the operation atari800.save (the shown picture as a BMP file in the core's folder on
-# the USB stick or the SD card) and the state atari800.frames (the frame counter). The base calls atari800_register at start.
+# The core's own code: its descriptor and hooks (init, release, warm reset, the operations of register_ops, the SIO media write-back, the mount slots)
+# and its formats (ATR/XFD disks on the SIO bus, XEX executables with the boot stub, cartridge images). hk_defaults.h is a copy of the base's.
 [[library]]
 name = "atari800"
-sources = ["atari800.cc", "bmp.cc"]
-headers = ["bmp.h"]
-register = "atari800_register"
-exports = [{ name = "corehooks", major = 1 }]
-heap_keep = 0
-heap_peak = 0
+sources = ["atari800.cc", "atari_atr.cc", "atari_cart.cc", "atari_media.cc", "atari_sio.cc", "atari_xex.cc"]
+headers = ["atari800_regs.h", "atari_atr.h", "atari_cart.h", "atari_disk.h", "atari_media.h", "atari_sio.h", "atari_xex.h", "hk_defaults.h"]
+# newdisk: atari800.cc calls newdisk_register (the task Create blank ATR)
+needs = ["newfile", "newdisk"]
+
+# The rule of a new file's folder and name: newdisk makes the blank ATR's path with it (the SDK ships the headers, the sources are in app/lib).
+[[library]]
+name = "newfile"
+sources = ["newfile.cc"]
+headers = ["newfile.h"]
+
+# "Create blank ATR" (the task of the descriptor, disk.create). The capability "sio" of the descriptor registers it too.
+[[library]]
+name = "newdisk"
+sources = ["newdisk.cc"]
+headers = ["newdisk.h"]
+register_ops = "newdisk_register"
+capability = ["floppy", "sio"]
+needs = ["newfile"]

@@ -1,21 +1,13 @@
-# Made from the example core's file (cores/example/app/ue2emu.toml). Owned by this core, yours to change; it is not part of the host contract.
-#
-# The Atari 800 XL core as its app sees it in ue2emu (the layout of MultiCore's cores/ddt_novic/app/ue2emu.toml): the ID word and the reset values of
-# the register block (cores/atari800/rtl/atari800_regs.v with the parameters of cores/atari800/layer2_atari800.v), the hand-over page the round starts it with.
+# The Atari 800 XL core of TRX64U-MultiCore as the core application sees it (the layout of amiga1200.toml). Read by the emulator tests (T205 emulator pictures) and by step 12 of the matrix (tools/ue2emu_core.py profile, T239.5).
 name = "atari800"
-id = "A8XL"                  # layer2_atari800.v ID 32'h4C583841, byte 0 first
-board = "multicore"          # the ICAP loader answers 0x7A: the multicore profile, "Return to host menu"
+id = "A8XL"
+board = "multicore"
 
 [regs]
-0x0A0 = 0x00                 # CTRL (atari800_regs.v, reset 0x00): no reset hold (the app's init hook sets it, its release hook clears it)
-0x0A1 = 0x00                 # VMODE: the 50 Hz raster
-0x0A2 = 0x00                 # PICTURE: pattern 0, the colour bars
-0x0C6 = 0xC0                 # FB_BASE 0x01C00000 (atari800_regs.v, its reset value)
-0x0C7 = 0x01
-0x0CA = 0x10                 # FB_STRIDE 0x00100000
+0x0A0 = 0x01                 # CTRL: b0 HOLD
 
 [handover]
-core = "Atari 800 XL"                     # the manifest's name (core.toml name)
-id = "atari800"                       # core.toml id
+core = "Atari 800 XL"
+id = "atari800"
 path = "/Usb0/cores/atari800.cor"
 video = "1080p"
