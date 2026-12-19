@@ -4,7 +4,7 @@
 -- Peter Wendrich, not used): same entity name `cpu`, same ports and same meaning as
 -- Watson's, plus CE (the core's global clock enable, 9 of 10 sys_clk) and SYNC (test aid).
 -- The CPU proper is proc_core_a8 (this directory): the 6502N the C64 core already runs
--- (vendor/icepi/6502n, Gideon Zweijtzer, GPL-3) with the Atari's direct NMI, kept here so the
+-- (rtl/6502n/, Gideon Zweijtzer, GPL-3) with the Atari's direct NMI, kept here so the
 -- C64's own files stay untouched.
 --
 -- What the Atari core asks of its CPU (read from atari800core.vhd / shared_enable.vhd):

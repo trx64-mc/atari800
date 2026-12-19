@@ -1,4 +1,4 @@
-// copy of coreapp/cores/hk_defaults.h at commit 7f2bec40c (T239.5: a file the other cores still use is copied per core, not linked)
+// copy of MultiCore's coreapp/cores/hk_defaults.h at commit 7f2bec40c (T239.5: a file the other cores still use is copied per core, not linked)
 // The default hotkey maps of the cores (T181 D3, spec section 5 has the reason per core). Key indices as hotkeys.h: 0-63 = col * 8 + row, 64 = RESTORE.
 #ifndef COREAPP_HK_DEFAULTS_H
 #define COREAPP_HK_DEFAULTS_H

@@ -82,7 +82,7 @@ architecture rtl of a8_mem is
   attribute ASYNC_REG : string;
 
   -- ---------------------------------------------------------------- base RAM, local ROM
-  -- Vivado's true dual-port template, the shape cores/vc20/rtl/trx/vc20_ram.vhd routes with: the
+  -- Vivado's true dual-port template, the shape MultiCore's VC-20 core (vc20_ram.vhd) routes with: the
   -- array is a shared variable, every port has its OWN process with at most one write, and each
   -- port READS BEFORE IT WRITES. Measured 2026-10-14, three attempts: both ports in one process
   -- gives "RAM has multiple writes via different ports in same process" and no inference at all

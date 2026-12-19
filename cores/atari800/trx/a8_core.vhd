@@ -3,7 +3,7 @@
 -- This entity is what cores/atari800/layer2_atari800.v wraps; it has no C64 part in it.
 --
 -- Clock (D3): sys_clk is the host's C64 clock (31.527778 MHz PAL); the machine's clock is sys_clk x 9/10 exactly (a8_nco):
--- `ce` is that enable, minus the stall of a DDR2 miss (a8_mem). Every flip-flop of the machine takes `ce` (gen/, tools/atari800_ce28.py),
+-- `ce` is that enable, minus the stall of a DDR2 miss (a8_mem). Every flip-flop of the machine takes `ce` (gen/, made by MultiCore's tools/atari800_ce28.py),
 -- so the pause is one gate: no ce, nothing moves.
 -- Memory (D4): the 64 KB RAM and the ROMs are block RAM written by the app through the window (a8_win, a8_mem); RAM above 64 KB
 -- and the cartridge image are in the host's DDR2 behind a cache (a8_mem, the real-time port c_*).

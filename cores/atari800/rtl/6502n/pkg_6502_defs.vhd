@@ -2,7 +2,7 @@
 library ieee;
 use ieee.std_logic_1164.all;
 
-package pkg_6502_defs is
+package a8_pkg_6502_defs is
 
     subtype t_amux is integer range 0 to 3;
     constant c_amux_vector  : t_amux := 0;

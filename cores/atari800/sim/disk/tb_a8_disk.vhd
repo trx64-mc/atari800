@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- T108 D1 / S1, S2, S4: the real XL OS and BASIC (cores/atari800/roms) in the whole Atari core, a cold start, and the
--- application's SIO responder (coreapp/cores/atari_sio.cc, compiled unchanged into the simulator by app_bridge.cc) answering
+-- application's SIO responder (app/lib/atari_sio.cc, compiled unchanged into the simulator by app_bridge.cc) answering
 -- through the core's register window - the two halves that no bench had joined. The testbench plays the application's loop
 -- (a8_service every 5 ms, run.cc) and the bridge accesses; it watches the SIO wire itself (command line, the OS's bytes, the
 -- drive's bytes) and measures how long each command frame waits for its answer.

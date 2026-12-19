@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define FILELEN_OFS 9      // xexboot.asm: jmp at 6, filelen at 9 (checked by tests/coreapp/test_atari_xex.cc)
+#define FILELEN_OFS 9      // xexboot.asm: jmp at 6, filelen at 9 (MultiCore's tests/coreapp/test_atari_xex.cc checked it; not in this repository)
 
 void xex_boot_sectors(uint32_t n, uint8_t out[384])
 {

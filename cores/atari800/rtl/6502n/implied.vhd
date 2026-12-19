@@ -1,7 +1,7 @@
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
-use work.pkg_6502_decode.all;
+use work.a8_pkg_6502_decode.all;
 
 entity implied is
 port (

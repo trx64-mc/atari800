@@ -1,5 +1,5 @@
 
-package pkg_6502_opcodes is
+package a8_pkg_6502_opcodes is
 
 type t_opcode_array is array(0 to 255) of string(1 to 13);
 

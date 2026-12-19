@@ -1,5 +1,5 @@
 # The Atari 800 XL's data description (T239.3 D17): what cores/atari800/app/lib/atari800.cc holds as tables and strings, as TOML. tools/descrec.py compiles it into the
-# description record (record 6 of the .cor, section layout in coreapp/src/descrec.h); the generic application builds the descriptor from it. What the record
+# description record (record 6 of the .cor, section layout in the SDK's descrec.h); the generic application builds the descriptor from it. What the record
 # cannot hold is code, and stays in the core's C++: init, release, warm_reset, the operations of register_ops, the SIO media write-back and the three
 # functions of the mount slots. The gateware's facts are in the core's TOML A, gateware.toml (cores/atari800/trx/a8_regs.vhd checked by tools/rtl_check.py): a register is written as the
 # name of its property, "block.property", a reset value as "block.property.state"; tools/descrec.py makes the numbers of them (api.md 6.14.20).

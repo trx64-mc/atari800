@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- T88: the Atari 800 XL core's own interrupt stage. A copy of vendor/icepi/6502n/proc_interrupt.vhd
+-- T88: the Atari 800 XL core's own interrupt stage. A copy of 6502n's proc_interrupt.vhd (rtl/6502n/ has the other files)
 -- (Gideon Zweijtzer, GPL-3) with one change: NMI is taken at the clock_en edge itself, as Watson's
 -- cpu_65xx did, instead of through the free-running nmi_c stage, which costs one more clock_en when
 -- the line changes in the clock before it (measured against his 6502 on his ANTIC, T88 S2).

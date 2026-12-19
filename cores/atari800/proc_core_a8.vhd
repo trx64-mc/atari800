@@ -1,13 +1,13 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- T88: the Atari 800 XL core's own proc_core. A copy of vendor/icepi/6502n/proc_core.vhd (Gideon
+-- T88: the Atari 800 XL core's own proc_core. A copy of 6502n's proc_core.vhd (Gideon
 -- Zweijtzer, GPL-3) that differs in one line: it instantiates proc_interrupt_a8 (direct NMI) instead
 -- of proc_interrupt. Every other sub-unit (alu, shifter, proc_control, proc_registers, ...) comes
--- from vendor/icepi/6502n unchanged. Rationale and proof: docs/specs/T88-atari800-core.md S2.
+-- from rtl/6502n/ unchanged. Rationale and proof: MultiCore spec T88 S2.
 library ieee;
 use ieee.std_logic_1164.all;
 
 library work;
-use work.pkg_6502_defs.all;
+use work.a8_pkg_6502_defs.all;
 
 entity proc_core_a8 is
 generic (

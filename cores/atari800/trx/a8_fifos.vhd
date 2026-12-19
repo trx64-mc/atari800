@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- T88 (spec 5.6 b): the two FIFOs of the SIO handler, replacing Watson's Quartus scfifo wrappers
--- (rtl/sioemu/fifo_receive.vhd, fifo_transmit.vhd; altera_mf, no licence text) with entities of the same
+-- (sioemu/fifo_receive.vhd, fifo_transmit.vhd in Watson's tree; altera_mf, no licence text) with entities of the same
 -- name and ports: 256 words, show-ahead (q is the head word whenever empty = '0'), full / empty flags,
 -- usedw = the word count modulo 256. A write into a full FIFO and a read from an empty one are ignored
 -- (overflow_checking / underflow_checking "ON"). Every flip-flop takes the core's clock enable CE28 (D3).

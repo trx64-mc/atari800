@@ -88,7 +88,7 @@ entity a8_regs is
 end entity;
 
 architecture rtl of a8_regs is
-  -- >>> generated from cores/atari800/app/gateware.toml (T264 S2): do not edit, `tools/toml_a_gen.py gen` rewrites it
+  -- >>> generated from cores/atari800/app/gateware.toml (T264 S2): do not edit, MultiCore's `tools/toml_a_gen.py gen` rewrote it
   constant R_IDENT_ID : integer := 16#000#;
   constant R_IDENT_CAPS : integer := 16#004#;
   constant R_IDENT_CAPS2 : integer := 16#005#;

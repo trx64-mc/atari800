@@ -1,6 +1,6 @@
 #!/bin/sh
 # T88 S2 (spec 5.6): the whole Atari core analyses and elaborates under GHDL (VHDL-2008, -frelaxed -fsynopsys).
-# Reads cores/atari800/gen (Watson's files after tools/atari800_gen.sh: patched and with the clock enable) and
+# Reads cores/atari800/gen (Watson's files after MultiCore's tools/atari800_gen.sh: patched and with the clock enable) and
 # cores/atari800/trx (ours); elaborates atari800core, the machine proper, and a8_machine, the machine with its
 # glue. No simulation here (the benches do that); this is the gate before them.
 #   container run --rm --cpus 2 -v "$PWD":/work -w /work -e IN_CONTAINER=1 vc20-ghdl sh cores/atari800/sim/gate/run.sh

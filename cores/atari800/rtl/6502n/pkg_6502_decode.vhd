@@ -3,7 +3,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
-package pkg_6502_decode is
+package a8_pkg_6502_decode is
 
     function is_absolute(inst: std_logic_vector(7 downto 0)) return boolean;
     function is_abs_jump(inst: std_logic_vector(7 downto 0)) return boolean;
@@ -43,7 +43,7 @@ package pkg_6502_decode is
     function flags_from(inst : std_logic_vector(7 downto 0)) return t_result_select;
 end;
 
-package body pkg_6502_decode is
+package body a8_pkg_6502_decode is
 
     function is_absolute(inst: std_logic_vector(7 downto 0)) return boolean is
     begin

@@ -1,4 +1,4 @@
-# The Atari 800 XL core of TRX64U-MultiCore as the core application sees it (the layout of amiga1200.toml). Read by the emulator tests (T205 emulator pictures) and by step 12 of the matrix (tools/ue2emu_core.py profile, T239.5).
+# The Atari 800 XL core of TRX64U-MultiCore as the core application sees it (the layout of amiga1200.toml in MultiCore). Read by the emulator tests (MultiCore T205 emulator pictures) and by the pipeline's emulator step.
 name = "atari800"
 id = "A8XL"
 board = "multicore"
