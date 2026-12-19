@@ -21,7 +21,7 @@ partial core (MultiCore `PROVENANCE.md`, row `atari800`). Copies, not links; the
 | `proc_core_a8.vhd`, `proc_interrupt_a8.vhd`, `cpu.vhd` | ours; the first two are copies of 6502n's `proc_core` and `proc_interrupt` | GPL-3.0-or-later | direct NMI; `cpu.vhd` is the 6502 of the machine |
 | `trx/*.vhd` | ours (`pokeymax.vhd` is a one-POKEY replacement of the module of that name) | GPL-3.0-or-later | |
 | `layer2_atari800.v` | ours | GPL-3.0-or-later | the unused parameter `REU_BASE` is removed for this repository, the header text is new |
-| `app/` | ours; `app/lib/newfile.cc` and `newdisk.cc` are MultiCore's `coreapp/src/newfile.cc` and `newdisk.cc` | GPL-3.0-or-later | none |
+| `app/` | ours (the libraries `newfile` and `newdisk` come from the SDK, `base/src/coreapp/src`) | GPL-3.0-or-later | none |
 | `sim/` | ours (MultiCore benches) | GPL-3.0-or-later | the path of `6502n` follows `rtl/6502n/`. Not run here: the GHDL benches need the container `vc20-ghdl`; `sim/disk/` needs MultiCore's `coreapp/src` and `tests/coreapp`; `sim/cpu/synth_lut.sh` needs MultiCore's `vendor/icepi/T65` |
 | `logo/` | ours | GPL-3.0-or-later | |
 | `roms/README.md` | ours | GPL-3.0-or-later | names the ROM files; the ROMs themselves are not here |

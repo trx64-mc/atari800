@@ -22,7 +22,7 @@ headers = ["atari800_regs.h", "atari_atr.h", "atari_cart.h", "atari_disk.h", "at
 # newdisk: atari800.cc calls newdisk_register (the task Create blank ATR)
 needs = ["newfile", "newdisk"]
 
-# The rule of a new file's folder and name: newdisk makes the blank ATR's path with it (the SDK ships the headers, the sources are in app/lib).
+# The rule of a new file's folder and name: newdisk makes the blank ATR's path with it (the SDK ships its sources and headers, base/src/coreapp/src).
 [[library]]
 name = "newfile"
 sources = ["newfile.cc"]
