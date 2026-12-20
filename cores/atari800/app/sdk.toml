@@ -7,11 +7,11 @@ desc_record = true
 # the symbol of the core's descriptor (the library atari800 below defines it); the core table of this app holds this core only
 desc = "atari800_desc"
 # TOML A: the core's own (gateware.toml) and the blocks of the SDK's gateware/host.toml that the base's drivers name: the host's mode register (cart_regs),
-# the five ICAP blocks of the loader (the way back to the host menu), the partition block and audio_master (the host's master volume and tone). The core has
+# the five ICAP blocks of the loader (the way back to the host menu) and audio_master (the host's master volume and tone); SDK 0.6.8 has no partition block (MultiCore T284). The core has
 # no 1541 and no IEC bus (its drives are SIO drives of the library), so no drive, cartridge, ring, DMA or command interface block is named.
 toml_a = "gateware.toml"
 base_toml_a = "host.toml"
-base_blocks = ["cart_regs", "icap_id", "icap_data", "icap_enable", "icap_count", "partition", "audio_master"]
+base_blocks = ["cart_regs", "icap_id", "icap_data", "icap_enable", "icap_count", "audio_master"]
 
 # The core's own code: its descriptor and hooks (init, release, warm reset, the operations of register_ops, the SIO media write-back, the mount slots)
 # and its formats (ATR/XFD disks on the SIO bus, XEX executables with the boot stub, cartridge images). hk_defaults.h is a copy of the base's.
