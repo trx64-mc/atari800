@@ -4,7 +4,7 @@
 id           = "atari800"
 name         = "Atari 800 XL"                 # the .cor manifest's name; app/desc.toml [core] name is the same text
 short        = "A8XL"
-version      = "0.2.1"
+version      = "0.3.0"
 experimental = true                      # until the board test of the large core (T329 S7)
 # the blocks the gateware reads (each blocks/<name>/, staged by tools/build_core.sh): a change in another block does not move this core's key.
 blocks       = ["host", "common", "gideon", "icepi", "tools"]
