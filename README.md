@@ -33,7 +33,7 @@ the XL OS and BASIC when saved under these names.
 
 ## Issues
 
-Report problems with this core in this repository's issues.
+Report problems with this core in the [issues of TRX64U MultiCore](https://github.com/Jondalar/TRX64U-MultiCore/issues), not in this repository.
 
 ## Get it
 
