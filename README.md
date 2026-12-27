@@ -1,6 +1,6 @@
 # Atari 800 XL
 
-A core for TRX64U MultiCore on the C64 Ultimate and the Ultimate 64 Elite II (XC7A50T). The core is `cores/atari800/`; its ID register
+A core for TRX64U MultiCore on the C64 Ultimate and the Ultimate 64 Elite II (XC7A50T or XC7A100T). The core is `cores/atari800/`; its ID register
 reads `A8XL`.
 
 ## What it is
@@ -9,7 +9,13 @@ An Atari 800 XL (XL/XE machine) made of Mark Watson's Atari800 core (ANTIC, GTIA
 runs on the host's clock with a clock enable. RAM above 64 KB and the cartridge image live in the DDR2. The picture goes to HDMI and to the A/V port
 through the host's frame buffer. The disk drives are SIO drives served by the app; there is no tape.
 
-**State: experimental.** In MultiCore the core ran as a partial core. As a large core in this repository it has no bitstream build and no board test yet.
+**State: experimental.** In MultiCore the core ran as a partial core. As a large core in this repository it builds and passes the emulator round; no board test is recorded yet.
+
+## New in 0.4.0
+
+- **For both FPGAs**: a release holds one file for a board with the XC7A50T (`atari800.cor`) and one for a board with the XC7A100T (`atari800_100T.cor`), with the same version. F8 System of host 0.4.0 shows the board's FPGA. On the card the name is always `atari800.cor`.
+- **`Reset` and `Restart Core`** are the first two rows of F1. `Reset` resets the machine. `Restart Core` starts the core completely new, as from the host's menu: the core, the ROMs and the settings. The files in the media slots stay in. This needs MultiCore 0.4.0; an older host loads the ROMs again and resets the machine. `Cold start` stays. The rows `Reload ROMs, cold start` and `Restart core` in F8 are gone.
+- **A new browser asks at the board**: the screen shows a question with a code, and RETURN allows it. One permission is good for the host and for all cores that have this change.
 
 ## ROMs
 
@@ -51,8 +57,9 @@ host menu. `manifest.json` and `SHA256SUMS` beside it give its SHA-256.
 
 ## Based on
 
-Made from [trx64-mc/core-example](https://github.com/trx64-mc/core-example). Its guides are in [docs/upstream/](docs/upstream/); this repository takes its
-updates by merging its release tags ([docs/upstream/updates.md](docs/upstream/updates.md)).
+Made from [trx64-mc/core-example](https://github.com/trx64-mc/core-example). Its guides are in [docs/upstream/](docs/upstream/); nothing is merged from it
+any more. `cores/<core>/stage.toml` lists every file a bitstream is built from, `trx64.sources.toml` names the source of each; newer blocks, scripts and SDKs come
+with `trx64mc-cli` ([docs/upstream/both-parts.md](docs/upstream/both-parts.md)).
 
 ## Licence
 
