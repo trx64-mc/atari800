@@ -1,0 +1,32 @@
+schema = 1
+
+[[source]]
+id = "cpus/cpu-6502n-gideon"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/cpus/cpu-6502n-gideon/README.md"
+to = "cores/atari800/rtl/6502n/README.md"
+sha256 = "29fd75a948166ede2ea8bf819cd9d91fe6f271f6ca949e1a4fb3c013f97027ef"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-6502n-gideon/variants/icepi/alu.vhd"
+to = "cores/atari800/rtl/6502n/alu.vhd"
+sha256 = "8a830255040f2057005e0f0f156496ddbf9a8c4c3f32f7f959bba81d3fd49bfa"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-6502n-gideon/variants/icepi/bit_cpx_cpy.vhd"
+to = "cores/atari800/rtl/6502n/bit_cpx_cpy.vhd"
+sha256 = "125b357547a9ff984e52c2548b298b929411a319bae3abf583bdd4b526ce9415"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-6502n-gideon/variants/icepi/shifter.vhd"
+to = "cores/atari800/rtl/6502n/shifter.vhd"
+sha256 = "436afc2d01f5c80d2fe74bda0cf37b8ce150756df0222ebc60343263af35413a"
+mode = "100644"
