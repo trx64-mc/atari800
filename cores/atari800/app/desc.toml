@@ -298,3 +298,55 @@ pc_keys = true
 # the slots of the core's own media engine (cores/atari800/app/lib/atari_media.cc); their three functions (spec, mount, eject) are code
 [mount]
 names = ["D1", "D2", "D3", "D4", "Cartridge"]
+
+# ---- what a client of the running core shows (T389 D10, D11; record 12 of the .cor): the status panels and the words of the core's own operations
+[[panel]]
+title = "DRIVES"
+rows = [
+  { label = "D1:", state = "atari800.d1.image" },
+  { label = "D2:", state = "atari800.d2.image" },
+  { label = "D3:", state = "atari800.d3.image" },
+  { label = "D4:", state = "atari800.d4.image" },
+  { label = "Cartridge", state = "atari800.cartridge.image" },
+]
+
+[[panel]]
+title = "MACHINE"
+rows = [
+  { label = "RAM", setting = "RAM size" },
+  { label = "Video", setting = "Video standard" },
+  { label = "BASIC", setting = "BASIC" },
+  { label = "CPU speed", setting = "CPU speed" },
+  { label = "Joystick ports", setting = "Joystick ports" },
+  { label = "Up", state = "machine.uptime" },
+]
+
+[[command]]
+op = "atari800.mount"
+title = "Mount a disk"
+help = "Puts an .atr or .xfd file into a drive; give the path, the drive 0 to 3 (D1: to D4:) and boot 1 for a cold start, else 0."
+word = "/disk"
+
+[[command]]
+op = "atari800.eject"
+title = "Eject a disk"
+help = "Takes the disk out of a drive; give the drive 0 to 3 (D1: to D4:)."
+word = "/diskout"
+
+[[command]]
+op = "atari800.run_xex"
+title = "Run a program"
+help = "Starts a .xex, .obx or .com file from a boot disk in D1: with a cold start."
+word = "/run"
+
+[[command]]
+op = "atari800.insert_cart"
+title = "Insert a cartridge"
+help = "Puts a .car, .rom or .bin file into the cartridge slot and cold starts the machine."
+word = "/cart"
+
+[[command]]
+op = "atari800.remove_cart"
+title = "Remove the cartridge"
+help = "Empties the cartridge slot and cold starts the machine."
+word = "/cartout"
