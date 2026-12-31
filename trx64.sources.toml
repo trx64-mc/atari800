@@ -303,10 +303,10 @@ mode = "100644"
 
 [[source]]
 id = "host-platform/gideon-io-misc"
-release = "kit-0.1.0"
+release = "kit-0.3.0"
 repository = "trx64-mc/sdk-foundation"
-commit = "082106aa073d8b38099ebea94d0d2959673d7310"
-archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+commit = "1d023ea6b5ddbeea1caef5dc7848417640cc5408"
+archive_sha256 = "4d0b46a81964ec16662542052baccdb208833535a6d7381b4d705bb99bcf07f5"
 
 [[source.file]]
 from = "blocks/host-platform/gideon-io-misc/itu.vhd"
@@ -359,7 +359,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/gideon-io-misc/slip_encoder.vhd"
 to = "vendor/gideon/fpga/io/uart_lite/vhdl_source/slip_encoder.vhd"
-sha256 = "b2bcbf0f5d6772410ec92d6e72437676ac4eea2edb5ecf639060794035ed4558"
+sha256 = "18046f7517ccbda3493424c7121caa2e9e85283cfc5a6e9c4346e25f289e7354"
 mode = "100644"
 
 [[source.file]]
@@ -873,10 +873,10 @@ mode = "100644"
 
 [[source]]
 id = "host-platform/large-core-host"
-release = "kit-0.1.0"
+release = "kit-0.3.0"
 repository = "trx64-mc/sdk-foundation"
-commit = "082106aa073d8b38099ebea94d0d2959673d7310"
-archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+commit = "1d023ea6b5ddbeea1caef5dc7848417640cc5408"
+archive_sha256 = "4d0b46a81964ec16662542052baccdb208833535a6d7381b4d705bb99bcf07f5"
 
 [[source.file]]
 from = "blocks/host-platform/large-core-host/contract/VERSION"
@@ -959,7 +959,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/case_leds.v"
 to = "host/case_leds.v"
-sha256 = "22b0d1a93de85f2e23c0b3e5617790cb25cb42dea46575e161fecc7cbcebccba"
+sha256 = "0b0425d1bc0562eacde81e8eb9735107d1248367fc6bb1c08b8b20ba3a3e55fd"
 mode = "100644"
 
 [[source.file]]
@@ -1019,7 +1019,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/core-example/gideon_vhdl.tcl"
 to = "host/gideon_vhdl.tcl"
-sha256 = "e1d37b8859406196e7bd40346ecf839075610d718a3361a78298e0c1880371f8"
+sha256 = "94d68d26f5bf98cb46c49620b20eba0d1a9ccc8ee209b7153e22ce93346adae3"
 mode = "100644"
 
 [[source.file]]
@@ -1079,7 +1079,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/hdmi_timing.v"
 to = "host/hdmi_timing.v"
-sha256 = "7bdb192f5dec5bb8cb38058025882dc7401ad9b7c56e7805ee54a7b101ed190a"
+sha256 = "302fa82c93c444c3000c228e81962f7155dd98fc8007764cfbe1db2478eb9fe6"
 mode = "100644"
 
 [[source.file]]
@@ -1133,7 +1133,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/core-example/pins.xdc"
 to = "host/pins.xdc"
-sha256 = "dca332fd23b69a6cc45dde7bcf1abf54644928933599ce42b6c80a15b9985418"
+sha256 = "62136946c8ba98490995416704bc072d80c940dfeb8b0ab68c9c0e74d225cf9c"
 mode = "100644"
 
 [[source.file]]
@@ -1199,7 +1199,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/core-example/top.v"
 to = "host/top.v"
-sha256 = "e807d765d3a40cb5eb137320d13be0f3dce165dcccdcd05340581c3abd332b8c"
+sha256 = "7d18d0715fba45d0fad1fa44dfca4342def0ad4ba76717a1f3b5df2e4096d659"
 mode = "100644"
 
 [[source.file]]
@@ -1229,7 +1229,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/vc20/ultimate_sys.vhd"
 to = "host/ultimate_sys.vhd"
-sha256 = "43380e56b911916565e543db44f75e22909a20b300cd8122bbf55dd8ec94d066"
+sha256 = "d3ce8cb6cde01109097c2ba6f404ab4e80df741fe89498840e2fec2795661d4e"
 mode = "100644"
 
 [[source.file]]
@@ -1254,6 +1254,12 @@ mode = "100644"
 from = "blocks/host-platform/large-core-host/vic_scaler.v"
 to = "host/vic_scaler.v"
 sha256 = "256ffaa8d4cd613d603e058316ab82eb42959f03ff75958f09a402f026e28e6e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/spdif_out.v"
+to = "host/spdif_out.v"
+sha256 = "7d5ccc5606918a7523be9db16a9683c6d4851e7f91ad6ae071f60463d85fb50d"
 mode = "100644"
 
 [[source]]
@@ -1662,10 +1668,10 @@ mode = "100644"
 
 [[source]]
 id = "repo/stage"
-release = "stage-1.1.0"
+release = "stage-1.2.0"
 repository = "trx64-mc/sdk-foundation"
-commit = "f9c56b742ea44a63f2a5e5a225e1f5e54b007f42"
-archive_sha256 = "d4bc7417ee9f42eb86d2dd2691f42c1ceaa21b3cfa7f7c81b4b2ac1ccb0cd0b3"
+commit = "68dae77f794a6ead3744856b98307e12728b29f4"
+archive_sha256 = "ce1497f634e5a31a18b56cac1ce9b4a9fe0318a41426478da0b82dc21d903190"
 
 [[source.file]]
 from = "blocks/repo/stage/tools/build_core.sh"
@@ -1676,7 +1682,7 @@ mode = "100755"
 [[source.file]]
 from = "blocks/repo/stage/tools/build_core.tcl"
 to = "tools/build_core.tcl"
-sha256 = "b53b8f141195e9f0ff403defa9394261d2a7386155c2495e277415ef78f2c819"
+sha256 = "add2a5c19f030384b63b4803819c67ad89d4fe3e01415197670fb9b71a40d240"
 mode = "100644"
 
 [[source.file]]
