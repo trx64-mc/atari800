@@ -11,6 +11,17 @@ through the host's frame buffer. The disk drives are SIO drives served by the ap
 
 **State: experimental.** In MultiCore the core ran as a partial core. As a large core in this repository it builds and passes the emulator round; no board test is recorded yet.
 
+## New in 0.5.0
+
+- **LEDs of the case**: what `LED 1`, `LED 2` and `LED 3` show is chosen in F8 of the host menu (host 0.4.1). `Drive` lights while a disk drive on the SIO bus is working.
+- **Optical sound**: the sound also comes out of the 3.5 mm audio jack as S/PDIF (48 kHz). You need an optical cable with a 3.5 mm mini-TOSLINK plug.
+- **Steadier picture for capture devices**: the vertical sync now starts together with the horizontal one. At a picture change, the pause and the time of the question follow the host's
+  `Sync pause` and `Confirm time` (F8, host 0.4.1).
+- **Bug report** in the core's F8 writes the report now. Before, it did nothing ([#563](https://github.com/Jondalar/TRX64U-MultiCore/issues/563)).
+- **ROM versions**: the menu names a known dump of the XL OS (rev 2, rev 3) and of BASIC (rev B, rev C), and the host's ROM import (F8 System > `Cores and ROMs`, key **I**) finds such a dump
+  under any file name. No file is refused for its checksum.
+- Built with SDK 0.11.0.
+
 ## New in 0.4.0
 
 - **For both FPGAs**: a release holds one file for a board with the XC7A50T (`atari800.cor`) and one for a board with the XC7A100T (`atari800_100T.cor`), with the same version. F8 System of host 0.4.0 shows the board's FPGA. On the card the name is always `atari800.cor`.
@@ -27,7 +38,7 @@ Not in this repository, not in the `.cor`. Put them in `cores/atari800/roms/` on
 | XL OS (required) | `ATARIXL.ROM` | 16,384 bytes |
 | BASIC (required) | `BASIC.ROM`, `ATARIBAS.ROM` | 8,192 bytes |
 
-The core checks the size, not the content. The free AltirraOS and AltirraBASIC of the [Altirra](https://www.virtualdub.org/altirra.html) emulator work as
+The core takes a file by its size, also one whose content it does not know. The free AltirraOS and AltirraBASIC of the [Altirra](https://www.virtualdub.org/altirra.html) emulator work as
 the XL OS and BASIC when saved under these names.
 
 ## Media and keys
