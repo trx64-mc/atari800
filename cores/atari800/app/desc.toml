@@ -47,6 +47,10 @@ names = ["ATARIXL.ROM"]
 sizes = [16384]
 required = true
 put_op = "atari800.put_os"
+sha1 = [
+    "ae4f523ba08b6fd59f3cae515a2b2410bbd98f55 ATARIXL rev 2",
+    "f03b9b93000ee84abb9cf8d6367241006f172182 ATARIXL rev 3",
+]
 
 [[rom]]
 role = "BASIC"
@@ -54,6 +58,10 @@ names = ["BASIC.ROM", "ATARIBAS.ROM"]
 sizes = [8192]
 required = true
 put_op = "atari800.put_basic"
+sha1 = [
+    "3693c9cb9bf3b41bae1150f7a8264992468fc8c0 BASIC rev C",
+    "7ad88dd99ff4a6ee66f6d162074db6f8bef7a9b6 BASIC rev B",
+]
 
 # ---- settings: the video standard and the RAM size are taken at the next reset, BASIC at the next reset (a Reset after a change is a cold start); the two flag items share one operation, which rereads both
 [[core_setting]]
