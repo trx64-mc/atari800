@@ -11,6 +11,13 @@ through the host's frame buffer. The disk drives are SIO drives served by the ap
 
 **State: experimental.** In MultiCore the core ran as a partial core. As a large core in this repository it builds and passes the emulator round; no board test is recorded yet.
 
+## New in 0.6.0
+
+- **Apps on F6**: the core's menu has the page `Apps` as soon as an application with a page of its own is installed, for example the terminal (`terminal.u2a`). You add one in the File Browser of the host with **A** (MultiCore 0.4.1).
+- **A USB stick comes back** after a failed transfer. Before, one failed read or write gave the stick up until a restart ([#575](https://github.com/Jondalar/TRX64U-MultiCore/issues/575)).
+- **`SD` is on the screen only while an SD card is in.**
+- Built with SDK 0.13.0. The bitstreams are those of 0.5.0.
+
 ## New in 0.5.0
 
 - **LEDs of the case**: what `LED 1`, `LED 2` and `LED 3` show is chosen in F8 of the host menu (host 0.4.1). `Drive` lights while a disk drive on the SIO bus is working.
